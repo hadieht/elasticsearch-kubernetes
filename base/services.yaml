@@ -1,0 +1,44 @@
+# Headless services: stable DNS for StatefulSet pods and node discovery.
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch-master-headless
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: elasticsearch
+    app.kubernetes.io/component: master
+  ports:
+    - name: transport
+      port: 9300
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch-data-headless
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: elasticsearch
+    app.kubernetes.io/component: data
+  ports:
+    - name: transport
+      port: 9300
+---
+# Client-facing HTTP endpoint (served by the coordinating nodes).
+# Change type to LoadBalancer or add an Ingress/Gateway for external access.
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: elasticsearch
+    app.kubernetes.io/component: coordinating
+  ports:
+    - name: http
+      port: 9200
+      targetPort: http
