@@ -1,0 +1,13 @@
+- op: add
+  path: /spec/template/spec/initContainers
+  value:
+    - name: sysctl
+      image: busybox:1.37
+      command: ["sysctl", "-w", "vm.max_map_count=262144"]
+      securityContext:
+        privileged: true
+        runAsUser: 0
+        runAsNonRoot: false
+- op: replace
+  path: /spec/template/spec/securityContext/runAsNonRoot
+  value: false

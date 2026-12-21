@@ -1,0 +1,23 @@
+# Transport (9300) only between cluster pods. HTTP (9200) is allowed from
+# pods in the same namespace; add a rule for your client namespaces/ingress.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: elasticsearch
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: elasticsearch
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: elasticsearch
+      ports:
+        - { port: 9300, protocol: TCP }
+        - { port: 9200, protocol: TCP }
+    - from:
+        - podSelector: {}
+      ports:
+        - { port: 9200, protocol: TCP }

@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - services.yaml
+  - master.statefulset.yaml
+  - data.statefulset.yaml
+  - coordinating.configmap.yaml
+  - coordinating.deployment.yaml
+  - poddisruptionbudgets.yaml
+  - networkpolicy.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/name: elasticsearch
+      app.kubernetes.io/part-of: elasticsearch-cluster
+    includeSelectors: false
+images:
+  - name: docker.elastic.co/elasticsearch/elasticsearch
+    newTag: 9.6.0

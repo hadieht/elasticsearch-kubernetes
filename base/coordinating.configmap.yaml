@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: elasticsearch-coordinating-config
+data:
+  # Empty roles list = coordinating-only (routes requests, merges results).
+  elasticsearch.yml: |
+    node.roles: []
